@@ -1,0 +1,399 @@
+.App {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  min-height: 100vh;
+}
+
+.App-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  padding: var(--spacing-xl) 0;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-hover) 100%
+  );
+  color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.App-header h1 {
+  color: white;
+  margin-bottom: var(--spacing-sm);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.App-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.progress-container {
+  margin-bottom: var(--spacing-2xl);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.App-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.step-container {
+  padding: var(--spacing-xl);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-secondary);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.step-container:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.step-container.current-step {
+  border-color: var(--primary);
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.step-container.current-step::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--primary-hover) 100%
+  );
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.step-container h2 {
+  margin-top: 0;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-light);
+  padding-bottom: var(--spacing-sm);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.current-step h2 {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+/* Animations */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Alert components */
+.alert {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--spacing-md);
+  border: 1px solid;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.alert-error {
+  background-color: var(--error-light);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.alert-warning {
+  background-color: var(--warning-light);
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.alert-success {
+  background-color: var(--success-light);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.alert-info {
+  background-color: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Progress indicator styles */
+.progress-step {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 120px;
+}
+
+.progress-step-indicator {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+
+.progress-step-indicator.completed {
+  background-color: var(--success);
+}
+
+.progress-step-indicator.current {
+  background-color: var(--primary);
+}
+
+.progress-step-indicator.pending {
+  background-color: var(--secondary);
+}
+
+.progress-step-content {
+  margin-left: var(--spacing-sm);
+  flex: 1;
+}
+
+.progress-step-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.progress-step-name.current {
+  color: var(--primary);
+}
+
+.progress-step-description {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.progress-connector {
+  width: 24px;
+  height: 2px;
+  margin: 0 var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.progress-connector.completed {
+  background-color: var(--success);
+}
+
+.progress-connector.pending {
+  background-color: var(--border);
+}
+
+/* File upload specific styles */
+.file-upload-area {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  cursor: pointer;
+  background-color: var(--bg-tertiary);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.file-upload-area:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.file-upload-area.drag-active {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+  transform: scale(1.02);
+}
+
+.file-upload-icon {
+  font-size: 3rem;
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+.file-upload-text {
+  font-size: 1.125rem;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 500;
+}
+
+.file-upload-subtext {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+.file-upload-formats {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* File preview styles */
+.file-preview {
+  margin-top: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.file-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 1px solid var(--border);
+}
+
+.file-preview-content {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-md);
+  font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-x: auto;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .App {
+    padding: var(--spacing-md);
+  }
+
+  .App-header {
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+  }
+
+  .App-header h1 {
+    font-size: 2rem;
+  }
+
+  .App-header p {
+    font-size: 1rem;
+  }
+
+  .progress-container {
+    padding: var(--spacing-md);
+  }
+
+  .progress-container > div {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .progress-step {
+    min-width: auto;
+  }
+
+  .progress-connector {
+    display: none;
+  }
+
+  .App-main {
+    gap: var(--spacing-lg);
+  }
+
+  .step-container {
+    padding: var(--spacing-lg);
+  }
+
+  .file-upload-area {
+    padding: var(--spacing-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .App {
+    padding: var(--spacing-sm);
+  }
+
+  .App-header {
+    padding: var(--spacing-md);
+  }
+
+  .App-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .step-container {
+    padding: var(--spacing-md);
+  }
+
+  .file-upload-area {
+    padding: var(--spacing-lg);
+  }
+
+  .file-upload-text {
+    font-size: 1rem;
+  }
+
+  button {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .progress-container {
+    font-size: 0.875rem;
+  }
+}
